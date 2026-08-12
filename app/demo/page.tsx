@@ -74,12 +74,12 @@ function DemoPageInner() {
             <h1 className="text-2xl font-bold text-gray-900 mb-1">Competitor Monitor</h1>
             <p className="text-sm text-gray-500">Latest updates from competitor blogs and changelogs.</p>
           </div>
-          <div className="flex items-center gap-2">
-            <button onClick={loadSample}
+          <div className="flex items-center gap-2" data-tour="input">
+            <button onClick={loadSample} data-tour="sample"
               className="text-xs font-medium text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-300 rounded-lg px-3.5 py-2 transition-colors">
               ✨ Sample data
             </button>
-            <button onClick={fetchLive} disabled={loading}
+            <button onClick={fetchLive} disabled={loading} data-tour="run"
               className="text-xs font-semibold text-white bg-brand-500 hover:bg-brand-600 rounded-lg px-3.5 py-2 transition-colors disabled:opacity-40 flex items-center gap-2">
               {loading ? <><svg className="animate-spin w-3 h-3" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/></svg>Fetching…</> : '↻ Fetch live feeds'}
             </button>
@@ -100,7 +100,7 @@ function DemoPageInner() {
             {filtered.length === 0 ? (
               <div className="text-center py-16 text-sm text-gray-400">No items for this filter.</div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-tour="results">
                 {filtered.map((item, i) => <FeedCard key={i} item={item} />)}
               </div>
             )}
